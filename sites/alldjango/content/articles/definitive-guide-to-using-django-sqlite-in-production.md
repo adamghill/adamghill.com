@@ -315,5 +315,3 @@ Hopefully this was helpful if you are looking to use SQLite with Django in produ
 - [Ask HN: Are you using SQLite and Litestream in production?](https://news.ycombinator.com/item?id=39065201)
 
 > Thank you to [Tim White](https://fosstodon.org/@timlwhite) and [Sangeeta Jadoonanan](https://fosstodon.org/@sjbitcode) for proof-reading this article.
-
-> Photo by <a href="https://unsplash.com/@jankolar?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Jan Antonin Kolar</a> on <a href="https://unsplash.com/photos/brown-wooden-drawer-lRoX0shwjUQ?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Unsplash</a>

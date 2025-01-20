@@ -11,7 +11,7 @@ I have been running Django sites in production under heavy load for over 10 year
 
 I currently have a managed PostgreSQL database at [Digital Ocean](https://m.do.co/c/617d629f56c0) which has worked well, but I have been looking into using [SQLite](https://www.sqlite.org/) in production to reduce server costs and network latency. And, since I'm not particularly DevOps-y, I do not want to be on the hook for maintaining my own PostgreSQL database. So, I have been investigating other solutions for my newest side project, [filmcliq.com](https://filmcliq.com).
 
-## The Promise
+## The promise
 
 There has been a lot of conversation about using SQLite as a production database for websites for the past few years, espeically in the Rails community with [Litestack](https://github.com/oldmoe/litestack). And now, in the latest version of Rails, SQLite has become the defacto backend for many parts of the stack.
 

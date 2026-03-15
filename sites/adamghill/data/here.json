@@ -1,12 +1,8 @@
 [
   {
     "href": "https://fediview.com",
-    "name": "fediview.com",
+    "name": "fediview.adamghill.com",
     "info": "Summary timeline for Mastodon"
-  }, {
-    "href": "https://devmarks.io",
-    "name": "devmarks.io",
-    "info": "Bookmarking for developers"
   }, {
     "href": "https://unsuckjs.com",
     "name": "unsuckjs.com",

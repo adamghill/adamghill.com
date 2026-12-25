@@ -1,4 +1,4 @@
-The websites for adamghill.com and alldjango.com. Built with `Coltrane` and ☕️.
+The websites for adamghill.com, alldjango.com and bebop.adamghill.com. Built with `Coltrane` and ☕️.
 
 # Run locally
 
@@ -9,7 +9,7 @@ The websites for adamghill.com and alldjango.com. Built with `Coltrane` and ☕�
 1. `cd` into the newly created directory
 1. `cp .env.example .env`
 1. Update `.env`
-1. `just serve-adamghill` or `just serve-alldjango`
+1. `just serve-adamghill`, `just serve-alldjango` or `just serve-bebop`
 
 # Add new site
 
@@ -29,6 +29,6 @@ new-site.locahost {
 
 # Run Docker site with local coltrane
 
-1. `cp -rf ../coltrane/* ./coltrane && docker build -t adamghill . && docker run -e SECRET_KEY="secret" -e DEBUG=False -e COLTRANE_IS_SECURE=True -e ALLOWED_HOSTS="localhost,0.0.0.0" -e CSRF_TRUSTED_ORIGINS="http://localhost:8080" -e COLTRANE_EXTRA_FILE_NAMES="robots.txt,isitwebscale.json" -p 8080:80 adamghill`
+1. `cp -rf ../coltrane/* ./coltrane && docker build -t adamghill . && docker run -e SECRET_KEY="secret" -e DEBUG=False -e COLTRANE_IS_SECURE=True -e ALLOWED_HOSTS="localhost,0.0.0.0" -e CSRF_TRUSTED_ORIGINS="http://localhost:8080" -e COLTRANE_EXTRA_FILE_NAMES="robots.txt,isitwebscale.json,llms.txt" -p 8080:80 adamghill`
 
 

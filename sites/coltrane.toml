@@ -4,6 +4,7 @@ is_secure = false
 extra_file_names = [
   "robots.txt",
   "isitwebscale.json",
+  "llms.txt",
 ]
 
 [[sites]]
@@ -23,6 +24,15 @@ hosts = [
   "localhost:8021",
   "alldjango.localhost",
   "alldjango.com"
+]
+
+[[sites]]
+folder = "bebop"
+hosts = [
+  "0.0.0.0:8022",
+  "localhost:8022",
+  "bebop.localhost",
+  "bebop.adamghill.com"
 ]
 
 [[redirects]]

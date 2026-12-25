@@ -1,0 +1,34 @@
+# dj-bebop
+
+> Faster Django in one line. dj-bebop is a Python package that installs dj-mint (faster ORM reads) and dj-fresco (faster form widgets, date and number formatting). Output is meant to be identical to stock Django, and application code doesn't change. Status: alpha.
+
+Requires Python 3.11 to 3.14 and Django 5.2, 6.0 or 6.1.
+
+## Install
+
+1. `uv add dj-bebop`
+2. Add `"dj_bebop"` to `INSTALLED_APPS`. That is the only required change. Don't list `dj_mint` or `dj_fresco` separately: `dj_bebop` sets them up.
+
+## Faster development server (optional)
+
+dj-spry reloads `runserver` faster. It is for development only, so don't install it in production.
+
+1. `uv add --dev "dj-bebop[spry]"`
+2. Run `python manage.py dev` instead of `python manage.py runserver`. It takes the same arguments.
+
+## Turn it off
+
+dj-bebop has no settings of its own. If something looks wrong, switch off one library at a time in the Django settings to find which one is responsible:
+
+- `DJ_MINT = {"ENABLED": False}`
+- `DJ_FRESCO = {"ENABLED": False}`
+
+Removing `"dj_bebop"` from `INSTALLED_APPS` turns off both.
+
+## Docs
+
+- [dj-bebop](https://github.com/adamghill/dj-bebop): README, settings and benchmarks
+- [dj-mint](https://github.com/adamghill/dj-mint): what is sped up in the ORM, and limitations
+- [dj-fresco](https://github.com/adamghill/dj-fresco): what is sped up in rendering, and all settings
+- [dj-spry](https://github.com/adamghill/dj-spry): the development server
+- [Issues](https://github.com/adamghill/dj-bebop/issues): report output that differs from stock Django

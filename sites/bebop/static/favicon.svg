@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#141210"/>
+  <g transform="rotate(-8 32 32)">
+    <rect x="8" y="14" width="48" height="36" fill="#F2A71B" stroke="#F1E9DA" stroke-width="3"/>
+    <text x="32" y="41" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-weight="700" font-size="26" fill="#141210">dj</text>
+  </g>
+</svg>

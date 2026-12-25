@@ -1,4 +1,4 @@
-{% extends "gitego/base.html" %}
+{% site_extends "gitego/base.html" %}
 
 
 {% block content %}
@@ -64,7 +64,7 @@
     {% for stargazer in repository.stargazers %}
     <tr>
       <td>
-        {% include "gitego/_user-detail.html" with user=stargazer sponsors=None %}
+        {% site_include "gitego/_user-detail.html" with user=stargazer sponsors=None %}
       </td>
       <td>
         <span title="{{ stargazer.starredAt }}">

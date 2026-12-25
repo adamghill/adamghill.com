@@ -11,9 +11,9 @@
 
     <title>{% if title %}{{ title }} | {% endif %}alldjango.com</title>
 
-    <link rel="stylesheet" href="{% static 'css/marx.min.css' %}">
-    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
-    <link rel="stylesheet" href="{% static 'css/vs.css' %}">
+    <link rel="stylesheet" href="{% site_static 'css/marx.min.css' %}">
+    <link rel="stylesheet" href="{% site_static 'css/styles.css' %}">
+    <link rel="stylesheet" href="{% site_static 'css/vs.css' %}">
 
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:site" content="@adamghill" />
@@ -72,7 +72,7 @@
         <div class="main">
             <main>
                 {% if header_img %}
-                <img src="{% static header_img %}" style="border-bottom: 4px solid #FBB13C; vertical-align: bottom;" />
+                <img src="{% site_static header_img %}" style="border-bottom: 4px solid #FBB13C; vertical-align: bottom;" />
                 {% endif %}
 
                 <article>
@@ -93,7 +93,7 @@
 
                     {% if 'articles/' in request.path or 'tips/' in request.path %}
                     <div style="padding-top: 20px;">
-                        {% include '_related_contents.html' %}
+                        {% site_include '_related_contents.html' %}
                     </div>
                     {% endif %}
 
@@ -105,13 +105,13 @@
                 <footer>
                     <p>
                         <a href="https://indieweb.social/@adamghill" target="_blank">
-                            <img src="{% static 'img/mastodon.svg' %}" /></a>
+                            <img src="{% site_static 'img/mastodon.svg' %}" /></a>
                         &nbsp;
                         <a href="https://github.com/adamghill" target="_blank">
-                            <img src="{% static 'img/github.svg' %}" /></a>
+                            <img src="{% site_static 'img/github.svg' %}" /></a>
                         &nbsp;
                         <a href="/rss.xml">
-                            <img src="{% static 'img/rss.svg' %}" /></a>
+                            <img src="{% site_static 'img/rss.svg' %}" /></a>
                     </p>
                     </br />
 

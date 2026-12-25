@@ -55,7 +55,7 @@ Under the PyPA GitHub organization which probably gives it more of a sheen of of
 
 GitHub stats are not particularly useful, but the number of stars do give some indication of the community engagement with a particular tool (current as of 2023-11-12).
 
-<img src="{% static 'img/python-package-manager-star-history-20231112.png' %}" />
+<img src="{% site_static 'img/python-package-manager-star-history-20231112.png' %}" />
 
 # Conclusions and takeaways
 

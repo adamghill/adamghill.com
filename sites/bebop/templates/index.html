@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dj-bebop · Same Django. Faster tempo.</title>
+<meta name="description" content="dj-bebop makes the Django app you already have render, query and reload faster. No rewrite, no new API. Nothing changes but the time it takes.">
+<meta name="theme-color" content="#F1E9DA">
+<link rel="canonical" href="https://bebop.adamghill.com/">
+<link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{% static 'apple-touch-icon.png' %}">
+<link rel="preload" href="{% static 'fonts/archivo.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'fonts/archivo-italic.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'styles.css' %}">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bebop.adamghill.com/">
+<meta property="og:title" content="dj-bebop · Same Django. Faster tempo.">
+<meta property="og:description" content="Your Django app renders, queries and reloads faster. No rewrite, no new API.">
+<meta property="og:image" content="https://bebop.adamghill.com{% static 'og.png' %}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<script>document.documentElement.classList.add("js")</script>
+<script src="{% static 'tabs.js' %}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap site-header">
+  <a class="logo" href="/" aria-label="dj-bebop home"><span class="stamp" aria-hidden="true">dj</span><span aria-hidden="true">bebop<span class="dot">.</span></span></a>
+  <nav aria-label="Primary">
+    <a href="#lineup">Libraries</a>
+    <a href="#notes">Benchmarks</a>
+    <a href="https://github.com/adamghill/dj-bebop">GitHub</a>
+    <a class="mono nav-install" href="#install">uv add dj-bebop</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <p class="mono label eyebrow"><span>Vol. 1</span><span>Alpha</span><span>Django 5.2 – 6.1</span><span>Python 3.11 – 3.14</span><span>MIT</span></p>
+      <h1>Same Django.<br><span class="hl">Faster tempo.</span></h1>
+      <div class="hero-foot">
+        <p class="lede"><span class="bebop">dj-bebop</span> makes the Django app you already have render, query and reload faster. No rewrites and no new APIs to learn. Nothing changes but the time it takes.</p>
+        <div class="ctas">
+          <a class="btn btn--primary" href="#install">Drop the needle →</a>
+          <a class="btn" href="#notes">Read the liner notes</a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="sleeve">
+      <div class="mono sleeve-top"><span>Side A · django-asv</span><span>stock = 1×</span></div>
+      <div class="sleeve-big">5.5×</div>
+      <div class="sleeve-sub">faster form rendering</div>
+      <!-- Heights are each speedup ÷ 5.5. -->
+      <div class="bars" aria-hidden="true">
+        <span style="--h:100%;--i:0"></span>
+        <span style="--h:91%;--i:1"></span>
+        <span style="--h:60%;--i:2"></span>
+        <span style="--h:55%;--i:3"></span>
+        <span style="--h:55%;--i:4"></span>
+        <span style="--h:44%;--i:5"></span>
+        <span style="--h:22%;--i:6"></span>
+        <span style="--h:15%;--i:7"></span>
+      </div>
+      <figcaption class="mono">Speedups on Django’s own benchmarks: forms ×2 · select_related · get · filter · iterator · values · delete</figcaption>
+    </figure>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <ul class="wrap mono">
+      <li><b>5.5×</b> 10-field form</li>
+      <li><b>3.3×</b> select_related()</li>
+      <li><b>3.0×</b> get()</li>
+      <li><b>2.16×</b> admin change form</li>
+      <li><b>0</b> lines of your code changed</li>
+    </ul>
+  </div>
+
+  <!-- NOTHING TO REWRITE -->
+  <section class="wrap rewrite" aria-labelledby="rewrite-title">
+    <div class="section-head">
+      <h2 class="display" id="rewrite-title">Nothing to rewrite.<br><span>Just more swing.</span></h2>
+      <p>Every line below is plain Django. <span class="bebop">dj-bebop</span> speeds up what runs underneath it.</p>
+    </div>
+
+    <!-- tabs.js turns these panels into tabs. Without it they show one after another. -->
+    <div data-tabs aria-label="Where it gets faster">
+      <article class="feat" id="orm">
+        <div class="feat-copy">
+          <h3>ORM queries</h3>
+          <div class="mono label">Played by <b>dj-mint</b></div>
+          <div class="feat-big">3.3×</div>
+          <div class="feat-big-label">faster select_related()</div>
+          <p>Model instances are hydrated in Rust and compiled SQL is reused. get() and filter() run 3× faster on Django’s own benchmarks.</p>
+        </div>
+        <div class="feat-code">
+          <span class="mono badge">Unchanged</span>
+<pre class="mono"><code>book = (
+    Book.objects
+    .select_related("author")
+    .get(pk=book_id)
+)
+
+recent = Book.objects.filter(
+    published__year=2026,
+)</code></pre>
+        </div>
+      </article>
+
+      <article class="feat" id="forms">
+        <div class="feat-copy">
+          <h3>Forms</h3>
+          <div class="mono label">Played by <b>dj-fresco</b></div>
+          <div class="feat-big">5.5×</div>
+          <div class="feat-big-label">faster 10-field form render</div>
+          <p>Input widgets, dates and numbers are rendered without the template round-trip, and the markup doesn’t change.</p>
+        </div>
+        <div class="feat-code">
+          <span class="mono badge">Unchanged</span>
+<pre class="mono"><code>class OrderForm(forms.ModelForm):
+    class Meta:
+        model = Order
+        fields = ["email", "quantity",
+                  "ship_on", "notes"]
+
+{% verbatim %}{{ form }}{% endverbatim %}</code></pre>
+        </div>
+      </article>
+
+      <article class="feat" id="admin">
+        <div class="feat-copy">
+          <h3>Admin</h3>
+          <div class="mono label">Played by <b>dj-mint + dj-fresco</b></div>
+          <div class="feat-big">2.16×</div>
+          <div class="feat-big-label">faster change form with 10 inlines</div>
+          <p>The admin spends its time rendering, so both players pitch in. A 100-row list_editable changelist renders 300 widgets, now 1.86× faster.</p>
+        </div>
+        <div class="feat-code">
+          <span class="mono badge">Unchanged</span>
+<pre class="mono"><code>@admin.register(Book)
+class BookAdmin(admin.ModelAdmin):
+    list_display = ["title", "author", "price"]
+    list_editable = ["price"]
+    inlines = [ReviewInline]</code></pre>
+        </div>
+      </article>
+
+      <article class="feat" id="dev-server">
+        <div class="feat-copy">
+          <h3>Dev server</h3>
+          <div class="mono label">Played by <b>dj-spry</b></div>
+          <div class="feat-big">Warm</div>
+          <div class="feat-big-label">reloads from a pre-warmed process</div>
+          <p>Save a file and the dev server forks from a process that has already done the slow imports. Same arguments as runserver.</p>
+        </div>
+        <div class="feat-code">
+          <span class="mono badge">Unchanged</span>
+<pre class="mono"><code>$ uv add --dev "dj-bebop[spry]"
+
+# instead of runserver
+$ uv run manage.py dev 0.0.0.0:8000</code></pre>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- THE LINEUP: one <li> per library. Update the count and the ensemble name
+       (trio, quartet, quintet, sextet, septet, octet, then big band) when you add one. -->
+  <section class="lineup" id="lineup" aria-labelledby="lineup-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="display" id="lineup-title">The lineup</h2>
+        </div>
+        <p><span class="bebop">dj-bebop</span> adds no code of its own; it just books the players. Each one ensures its output matches normal Django.</p>
+      </div>
+      <ol class="players">
+        <li>
+          <a class="name" href="https://github.com/adamghill/dj-mint">dj-mint</a>
+          <span class="mono role">ORM</span>
+          <span class="mono tag tag--alpha">alpha</span>
+          <span class="body">Model hydration in Rust and compiled-SQL reuse for faster reads.</span>
+        </li>
+        <li>
+          <a class="name" href="https://github.com/adamghill/dj-fresco">dj-fresco</a>
+          <span class="mono role">Widgets</span>
+          <span class="mono tag tag--alpha">alpha</span>
+          <span class="body">&lt;input&gt; widgets and date and number formatting, rendered faster.</span>
+        </li>
+        <li>
+          <a class="name" href="https://github.com/adamghill/dj-spry">dj-spry</a>
+          <span class="mono role">runserver</span>
+          <span class="mono tag">dev only</span>
+          <span class="body">Faster dev reloads forked from a pre-warmed process.
+          </span>
+        </li>
+        <li class="open">
+          <span class="mono n">04</span>
+          <span class="name">Open chair</span>
+          <span class="body">What should get faster next? <a href="https://github.com/adamghill/dj-bebop/issues">Suggest a part of Django →</a></span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- LINER NOTES: from the README's admin benchmark. Meter width = (speedup − 1) ÷ 1.16. -->
+  <section class="notes on-deep" id="notes" aria-labelledby="notes-title">
+    <div class="wrap">
+      <div class="notes-copy">
+        <h2 class="display" id="notes-title">Liner<br>notes</h2>
+        <p>Eight Django admin pages, requested as a logged-in superuser. Each mode in its own process, three interleaved trials, best mean kept.</p>
+        <p>Before anything is timed, every page is checked against stock Django, and the HTML has to match exactly.</p>
+        <p class="mono rig">Django 6.1.4 · Python 3.14 · in-memory SQLite<br>Apple M1 Pro · measured 2026-12-18</p>
+        <p class="mono rig">One exception: <code>filter().delete()</code> is about 10 µs slower per call.</p>
+      </div>
+      <div class="tracks">
+        <div class="mono tracks-head" aria-hidden="true"><span>Track · admin page</span><span>stock → dj-bebop</span></div>
+        <ol>
+          <li><span class="mono track">01</span><div><div class="page">index <span class="mono stock">1.68 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:30%"></span></div></div><span class="x">1.35×</span></li>
+          <li><span class="mono track">02</span><div><div class="page">book changelist · 100 rows <span class="mono stock">53.08 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:74%"></span></div></div><span class="x">1.86×</span></li>
+          <li><span class="mono track">03</span><div><div class="page">changelist, filtered + search <span class="mono stock">13.02 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:37%"></span></div></div><span class="x">1.43×</span></li>
+          <li><span class="mono track">04</span><div><div class="page">book change form · 10 inlines <span class="mono stock">23.49 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:100%"></span></div></div><span class="x">2.16×</span></li>
+          <li><span class="mono track">05</span><div><div class="page">book add form <span class="mono stock">13.37 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:84%"></span></div></div><span class="x">1.97×</span></li>
+          <li><span class="mono track">06</span><div><div class="page">author changelist <span class="mono stock">14.10 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:67%"></span></div></div><span class="x">1.78×</span></li>
+          <li><span class="mono track">07</span><div><div class="page">user changelist <span class="mono stock">10.00 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:48%"></span></div></div><span class="x">1.56×</span></li>
+          <li><span class="mono track">08</span><div><div class="page">user change form <span class="mono stock">7.86 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:48%"></span></div></div><span class="x">1.56×</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section class="wrap install" id="install" aria-labelledby="install-title">
+    <div class="install-copy">
+      <h2 class="display" id="install-title">Start playing.</h2>
+      <p>No settings of its own. Each library can be disabled separately without uninstalling anything.</p>
+      <table class="plays-on">
+        <caption class="mono">Plays on</caption>
+        <thead><tr><td></td><th scope="col">Py 3.11</th><th scope="col">3.12</th><th scope="col">3.13</th><th scope="col">3.14</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Django 5.2</th><td class="yes">✓<span class="sr">Supported</span></td><td class="yes">✓<span class="sr">Supported</span></td><td class="yes">✓<span class="sr">Supported</span></td><td class="yes">✓<span class="sr">Supported</span></td></tr>
+          <tr><th scope="row">Django 6.0</th><td class="no">–<span class="sr">Not supported by Django 6.0</span></td><td class="yes">✓<span class="sr">Supported</span></td><td class="yes">✓<span class="sr">Supported</span></td><td class="yes">✓<span class="sr">Supported</span></td></tr>
+          <tr><th scope="row">Django 6.1</th><td class="no">–<span class="sr">Not supported by Django 6.1</span></td><td class="yes">✓<span class="sr">Supported</span></td><td class="yes">✓<span class="sr">Supported</span></td><td class="yes">✓<span class="sr">Supported</span></td></tr>
+        </tbody>
+      </table>
+      <p class="mono footnote">– Django 6.0+ itself needs Python 3.12. Benchmarks were measured on Django 6.1.4 · Python 3.14.</p>
+    </div>
+<pre class="mono terminal"><code>$ uv add dj-bebop
+<span class="c"># or: pip install dj-bebop</span>
+
+<span class="c"># settings.py</span>
+INSTALLED_APPS = [
+    ...,
+    <mark>"dj_bebop",</mark>
+]
+
+<span class="c"># for faster local dev reloads</span>
+$ uv add --dev "dj-bebop[spry]"
+$ uv run manage.py dev</code></pre>
+  </section>
+
+  <!-- BONUS TRACKS: Adam's other Django libraries. Unlike the lineup, these add new
+       features, so they get their own section and a clear "not part of dj-bebop" line. -->
+  <section class="bonus" id="bonus" aria-labelledby="bonus-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="mono label">Reissue extras · 12 tracks</div>
+          <h2 class="display" id="bonus-title">Bonus tracks</h2>
+        </div>
+        <p>More Django libraries from the same studio. They aren’t part of <span class="bebop">dj-bebop</span> and aren’t installed with it. Where the lineup makes your code faster, these give you new things to write.</p>
+      </div>
+      <div class="sides">
+        <div class="side">
+          <h3 class="mono label side-title">Side C · Building</h3>
+          <ol class="bonus-list">
+            <li><span class="mono n">01</span><div><a class="name" href="https://pypi.org/project/django-new/">django-new</a><p>Start new Django projects and apps with pizazz.</p></div></li>
+            <li><span class="mono n">02</span><div><a class="name" href="https://www.django-unicorn.com">django-unicorn</a><p>Reactive components for Django templates, no JavaScript to write.</p></div></li>
+            <li><span class="mono n">03</span><div><a class="name" href="https://dj-angles.adamghill.com">dj-angles</a><p>Write custom HTML tags that turn into Django template code.</p></div></li>
+            <li><span class="mono n">04</span><div><a class="name" href="https://coltrane.readthedocs.io/en/stable/">coltrane</a><p>A minimal app framework for content sites, built on Django.</p></div></li>
+            <li><span class="mono n">05</span><div><a class="name" href="https://github.com/adamghill/dj-cinch">dj-cinch</a><p>Combine a template’s JavaScript and CSS into cacheable static files. A modern fork of django-compressor.</p></div></li>
+            <li><span class="mono n">06</span><div><a class="name" href="https://django-fbv.adamghill.com">django-fbv</a><p>Helpers that make function-based views cleaner.</p></div></li>
+          </ol>
+        </div>
+        <div class="side">
+          <h3 class="mono label side-title">Side D · Running</h3>
+          <ol class="bonus-list" start="7">
+            <li><span class="mono n">07</span><div><a class="name" href="https://github.com/adamghill/dj-lite">dj-lite</a><p>Configure SQLite for production use with Django.</p></div></li>
+            <li><span class="mono n">08</span><div><a class="name" href="https://github.com/adamghill/dj-lite-tenant">dj-lite-tenant</a><p>A SQLite database per user, for complete tenant isolation.</p></div></li>
+            <li><span class="mono n">09</span><div><a class="name" href="https://github.com/adamghill/dj-toml-settings">dj-toml-settings</a><p>Load Django settings from a TOML file.</p></div></li>
+            <li><span class="mono n">10</span><div><a class="name" href="https://pypi.org/project/dj-typed-settings/">dj-typed-settings</a><p>Type checking and editor autocomplete for your settings.</p></div></li>
+            <li><span class="mono n">11</span><div><a class="name" href="https://github.com/adamghill/dj-raincheck">dj-raincheck</a><p>Run functions after the response is sent, with no extra infrastructure.</p></div></li>
+            <li><span class="mono n">12</span><div><a class="name" href="https://github.com/adamghill/dj-waf">dj-waf</a><p>Block known bots and malicious traffic with Cloudflare WAF rules.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SITTING IN WITH DJANGO: the one place the page talks about Django itself. -->
+  <section class="wrap sitting-in" aria-labelledby="sitting-in-title">
+    <h2 id="sitting-in-title">Sitting in with Django</h2>
+    <div class="sitting-in-copy">
+      <p><span class="bebop">dj-bebop</span> isn’t a fork of Django &mdash; it’s a set of third-party libraries that augment the Django you already run, and disappear the moment you turn them off.</p>
+      <p>New to Django itself? Start with the official tutorial, then come back when you want it a little bit faster. <a href="https://docs.djangoproject.com/en/stable/intro/tutorial01/">djangoproject.com →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap site-footer">
+  <div>
+    <div class="logo logo--big" role="img" aria-label="dj-bebop"><span class="stamp">dj</span><span>bebop<span class="dot">.</span></span></div>
+    <p class="tagline">Same Django. Faster tempo.</p>
+    <p class="mono legal">Django is a registered trademark of the Django Software Foundation. dj-bebop is an independent project.</p>
+  </div>
+  <nav aria-label="Footer">
+    <a href="https://github.com/adamghill/dj-mint">dj-mint</a>
+    <a href="https://github.com/adamghill/dj-fresco">dj-fresco</a>
+    <a href="https://github.com/adamghill/dj-spry">dj-spry</a>
+    <a href="https://github.com/adamghill/dj-bebop">GitHub</a>
+    <a href="https://adamghill.com">adamghill.com</a>
+  </nav>
+</footer>
+</body>
+</html>

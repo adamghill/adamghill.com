@@ -17,3 +17,6 @@ serve-adamghill:
 
 serve-alldjango:
   uv run --all-extras coltrane play --port 8021
+
+serve-bebop:
+  uv run --all-extras coltrane play --port 8022

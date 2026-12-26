@@ -10,7 +10,7 @@ dependencies = [
   "coltrane[angles, cinch, deploy, json5] >= 1.0.0rc1",
   "glom>=23,<24",
   "httpx>=0,<1",
-  "django-unicorn>=0.67.0,<0.68.0",
+  "django-unicorn>=0.57.1,<0.58.0",
   "redis>=5.0.1,<6.0.0",
   "hiredis>=2.3.2,<3.0.0",
   "iso8601 < 3",

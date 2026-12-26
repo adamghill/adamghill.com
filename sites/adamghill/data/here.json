@@ -1,33 +1,40 @@
 [
   {
-    "href": "https://fediview.com",
-    "name": "fediview.adamghill.com",
+    "href": "https://fediview.adamghill.com",
+    "name": "Fediview",
     "info": "Summary timeline for Mastodon"
-  }, {
+  },
+  {
     "href": "https://unsuckjs.com",
-    "name": "unsuckjs.com",
+    "name": "UnsuckJS",
     "info": "Progressively enhance HTML"
-  }, {
+  },
+  {
     "href": "https://alldjango.com",
     "name": "alldjango.com",
     "info": "No bullshit help for perfectionists"
-  }, {
+  },
+  {
     "href": "https://djangobrew.com",
-    "name": "Django Brew Podcast",
+    "name": "Django Brew (podcast)",
     "info": "A podcast about Django"
-  }, {
+  },
+  {
     "href": "https://djangostickers.com",
     "name": "Django Stickers",
     "info": "Quirky Django stickers"
-  }, {
+  },
+  {
     "href": "/gitego",
     "name": "GitEgo",
     "info": "An egocentric view of GitHub"
-  }, {
+  },
+  {
     "href": "/python-utils",
     "name": "python-utils",
     "info": "Python playground"
-  }, {
+  },
+  {
     "href": "/isitwebscale",
     "name": "Is It Web Scale?!",
     "info": "Discover the web scale-ness"

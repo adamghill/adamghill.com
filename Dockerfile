@@ -1,5 +1,5 @@
 # Layer with Python and some shared environment variables
-FROM python:3.12-slim-bullseye AS python
+FROM python:3.14-slim-bookworm AS python
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
@@ -11,7 +11,7 @@ ENV VIRTUAL_ENV=/opt/venv \
     UV_LINK_MODE=copy \
     UV_COMPILE_BYTECODE=1 \
     UV_PYTHON_DOWNLOADS=never \
-    UV_PYTHON=python3.12
+    UV_PYTHON=python3.14
 
 # Add some libraries sometimes needed for building Python dependencies, e.g. gcc
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked --mount=type=cache,target=/var/lib/apt,sharing=locked \

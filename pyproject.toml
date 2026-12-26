@@ -2,23 +2,21 @@
 name = "site"
 version = "0.1.0"
 description = ""
-requires-python = ">=3.10,<4.0"
+requires-python = ">=3.11,<4.0"
 authors = [
     { name = "adamghill", email = "adamghill@yahoo.com" },
 ]
 dependencies = [
-  "coltrane[angles, cinch, deploy, json5] >= 1.0.0.dev0",
+  "coltrane[angles, cinch, deploy, json5] >= 1.0.0rc1",
   "glom>=23,<24",
   "httpx>=0,<1",
-  "django-unicorn>=0.57.1,<0.58.0",
-  # Only needed because `refreshcss` imports from it
-  "django-compressor>=4.4,<5.0",
+  "django-unicorn>=0.67.0,<0.68.0",
   "redis>=5.0.1,<6.0.0",
   "hiredis>=2.3.2,<3.0.0",
   "iso8601 < 3",
   "django-cache-memoize < 1",
   "python-benedict < 1",
-  "refreshcss >= 0.5.1",
+  "refreshcss >= 0.7.0",
   "emoji-data-python >= 1.6.0",
 ]
 

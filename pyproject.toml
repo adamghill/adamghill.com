@@ -7,10 +7,11 @@ authors = [
     { name = "adamghill", email = "adamghill@yahoo.com" },
 ]
 dependencies = [
-  "coltrane[angles, compressor, deploy, json5] >= 0.38.7",
+  "coltrane[angles, cinch, deploy, json5] >= 1.0.0.dev0",
   "glom>=23,<24",
   "httpx>=0,<1",
   "django-unicorn>=0.57.1,<0.58.0",
+  # Only needed because `refreshcss` imports from it
   "django-compressor>=4.4,<5.0",
   "redis>=5.0.1,<6.0.0",
   "hiredis>=2.3.2,<3.0.0",

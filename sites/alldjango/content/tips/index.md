@@ -5,4 +5,4 @@ description: A list of all tips.
 ---
 
 {% directory_contents 'tips' order_by="-date" as tips %}
-{% site_include '_contents.html' with contents=tips %}
+{% include '_contents.html' with contents=tips %}

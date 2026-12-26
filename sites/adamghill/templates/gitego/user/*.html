@@ -1,4 +1,4 @@
-{% site_extends "gitego/base.html" %}
+{% extends "gitego/base.html" %}
 
 
 {% block content %}
@@ -19,7 +19,7 @@
   {% endif %}
   {% else %}
 
-  {% site_include "gitego/_user-detail.html" with user=user sponsors=user.sponsors %}
+  {% include "gitego/_user-detail.html" with user=user sponsors=user.sponsors %}
 
   <table>
     <thead>
@@ -115,7 +115,7 @@
           </span>
         </td>
         <td>
-          {% site_include "gitego/_user-detail.html" with user=stargazer sponsors=None %}
+          {% include "gitego/_user-detail.html" with user=stargazer sponsors=None %}
         </td>
       </tr>
       {% endfor %}

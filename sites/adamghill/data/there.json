@@ -5,6 +5,11 @@
     "info": "Reactive component framework for Django"
   },
   {
+    "href": "https://bebop.adamghill.com",
+    "name": "dj-bebop",
+    "info": "Same Django, faster tempo"
+  },
+  {
     "href": "https://coltrane.adamghill.com",
     "name": "coltrane",
     "info": "Hybrid static site generator"

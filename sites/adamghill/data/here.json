@@ -1,28 +1,8 @@
 [
   {
-    "href": "https://fediview.adamghill.com",
-    "name": "Fediview",
-    "info": "Summary timeline for Mastodon"
-  },
-  {
-    "href": "https://unsuckjs.com",
-    "name": "UnsuckJS",
-    "info": "Progressively enhance HTML"
-  },
-  {
     "href": "https://alldjango.com",
     "name": "alldjango.com",
     "info": "No bullshit help for perfectionists"
-  },
-  {
-    "href": "https://djangobrew.com",
-    "name": "Django Brew (podcast)",
-    "info": "A podcast about Django"
-  },
-  {
-    "href": "https://djangostickers.com",
-    "name": "Django Stickers",
-    "info": "Quirky Django stickers"
   },
   {
     "href": "/gitego",

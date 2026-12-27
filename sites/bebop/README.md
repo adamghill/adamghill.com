@@ -11,8 +11,8 @@ The [dj-bebop](https://github.com/adamghill/dj-bebop) homepage. Run it with `jus
   Its second nav bar lists its sections.
 - `static/styles.css`: everything visual. Colors are CSS variables at the top (`--accent` is
   saffron, `--deep` is petrol green).
-- `static/tabs.js`: turns the "Nothing to rewrite" panels into tabs. Without JavaScript the panels
-  show one after another.
+- `static/tabs.js`: turns the "Nothing to rewrite" panels, and the Templates examples on `/remix`,
+  into tabs. Without JavaScript the panels show one after another.
 - `static/nav.js`: highlights the nav link of the section in view.
 - `static/fonts/`: Archivo (variable, width and weight) and IBM Plex Mono 400/600, Latin subset,
   both under the SIL Open Font License.

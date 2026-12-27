@@ -4,13 +4,16 @@ from os import getenv
 
 from coltrane import initialize, run
 
-COMPRESS_FILTERS = {
-    "css": [
-        "refreshcss.filters.RefreshCSSFilter",
-        "compressor.filters.css_default.CssAbsoluteFilter",
-        "compressor.filters.cssmin.rCSSMinFilter",
-    ],
-    "js": ["compressor.filters.jsmin.rJSMinFilter"],
+DJ_CINCH = {
+    "BACKENDS": {
+        "css": {
+            "FILTERS": [
+                "refreshcss.filters.RefreshCSSFilter",
+                "dj_cinch.filters.css_default.CssAbsoluteFilter",
+                "dj_cinch.filters.minify.CssFilter",
+            ],
+        },
+    },
 }
 
 LOGGING = {
@@ -46,8 +49,7 @@ LOGGING = {
 
 wsgi = initialize(
     GITHUB_PERSONAL_ACCESS_TOKEN=getenv("GITHUB_PERSONAL_ACCESS_TOKEN"),
-    COMPRESS_FILTERS=COMPRESS_FILTERS,
-    COMPRESS_ENABLED=True,
+    DJ_CINCH=DJ_CINCH,
     LOGGING=LOGGING,
 )
 

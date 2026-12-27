@@ -47,13 +47,13 @@ A `project` holds related servers together. To make things easier, I just have o
 **Digital Ocean** calls their cloud servers `droplets` (which is sort of adorable come to think of it).
 
 1. Click the green *Create* button in the top navigation header
-2. Click *Droplets* ![Create droplet]({% static 'img/deploy/digital-ocean-create-droplet.png' %})
+2. Click *Droplets* ![Create droplet]({% site_static 'img/deploy/digital-ocean-create-droplet.png' %})
 3. Under *Choose an image*, click the *Marketplace* tab
-4. Search for "caprover" in the *Search keyword* text box ![Search for CapRover]({% static 'img/deploy/digital-ocean-search-caprover.png' %})
-5. Click *CapRover* in the search results that shows up ![Choose CapRover]({% static 'img/deploy/digital-ocean-choose-caprover.png' %})
+4. Search for "caprover" in the *Search keyword* text box ![Search for CapRover]({% site_static 'img/deploy/digital-ocean-search-caprover.png' %})
+5. Click *CapRover* in the search results that shows up ![Choose CapRover]({% site_static 'img/deploy/digital-ocean-choose-caprover.png' %})
 6. Under *Choose a plan*, click *Basic*
 7. In the *CPU options* radio button, click *Regular with SSD*
-8. Click the *$6/mo* option; feel free to choose a more expensive option if you want -- you will be able to change this option later on if you want ![Choose a basic plan]({% static 'img/deploy/digital-ocean-choose-plan.png' %})
+8. Click the *$6/mo* option; feel free to choose a more expensive option if you want -- you will be able to change this option later on if you want ![Choose a basic plan]({% site_static 'img/deploy/digital-ocean-choose-plan.png' %})
 9. Under *Chose a datacenter region*, select a region close to you; I selected *New York*
 10. Under *Authentication*, create an SSH key with `ssh-keygen` or `1Password` and copy the output of the public key in
 11. Click the *Monitoring* checkbox under *Select additional options*
@@ -219,7 +219,7 @@ The benefit of having a GitHub Action build your Docker image is that the proces
 
 #### Add Docker registry to `CapRover`
 
-![CapRover Docker Registry]({% static 'img/deploy/caprover-docker-registry.png' %})
+![CapRover Docker Registry]({% site_static 'img/deploy/caprover-docker-registry.png' %})
 
 1. Go `CapRover` admin UI
 2. Click *Cluster* in the left-hand navigation
@@ -287,7 +287,7 @@ jobs:
 3. Click the *Read and write permissions* radio button
 4. Click *Save*
 
-![Create droplet]({% static 'img/deploy/action-workflow-permissions.png' %})
+![Create droplet]({% site_static 'img/deploy/action-workflow-permissions.png' %})
 
 ## Custom Dockerfile per app
 
@@ -339,7 +339,7 @@ At one point, I broke the `CapRover` admin UI because of an SSL issue. I ended u
 
 ### Logging into the `droplet`
 
-Log into **Digital Ocean** and click the *Console* button for your `droplet`. ![Digital Ocean Console]({% static 'img/deploy/digital-ocean-console.png' %})
+Log into **Digital Ocean** and click the *Console* button for your `droplet`. ![Digital Ocean Console]({% site_static 'img/deploy/digital-ocean-console.png' %})
 
 ### View logs
 

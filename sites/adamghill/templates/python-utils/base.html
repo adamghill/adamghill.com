@@ -10,15 +10,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
 
     <!-- Python favicon -->
-    <link rel="icon" type="image/x-icon" href="{% static 'img/python-utils/favicon.ico' %}">
+    <link rel="icon" type="image/x-icon" href="{% site_static 'img/python-utils/favicon.ico' %}">
     <link rel="apple-touch-icon-precomposed" sizes="144x144"
-        href="{% static 'img/python-utils/apple-touch-icon-144x144-precomposed.png' %}">
+        href="{% site_static 'img/python-utils/apple-touch-icon-144x144-precomposed.png' %}">
     <link rel="apple-touch-icon-precomposed" sizes="114x114"
-        href="{% static 'img/python-utils/apple-touch-icon-114x114-precomposed.png' %}">
+        href="{% site_static 'img/python-utils/apple-touch-icon-114x114-precomposed.png' %}">
     <link rel="apple-touch-icon-precomposed" sizes="72x72"
-        href="{% static 'img/python-utils/apple-touch-icon-72x72-precomposed.png' %}">
-    <link rel="apple-touch-icon-precomposed" href="{% static 'img/python-utils/apple-touch-icon-precomposed.png' %}">
-    <link rel="apple-touch-icon" href="{% static 'img/python-utils/apple-touch-icon-precomposed.png' %}">
+        href="{% site_static 'img/python-utils/apple-touch-icon-72x72-precomposed.png' %}">
+    <link rel="apple-touch-icon-precomposed" href="{% site_static 'img/python-utils/apple-touch-icon-precomposed.png' %}">
+    <link rel="apple-touch-icon" href="{% site_static 'img/python-utils/apple-touch-icon-precomposed.png' %}">
 
     {% block styles %}{% endblock styles %}
 
@@ -39,8 +39,8 @@
 
     {% unicorn_scripts %}
 
-    <link rel="stylesheet" href="{% static 'css/bulma-0.9.4/bulma.min.css' %}">
-    <link rel="stylesheet" href="{% static 'css/bulma-0.9.4/bulma-tooltip.min.css' %}">
+    <link rel="stylesheet" href="{% site_static 'css/bulma-0.9.4/bulma.min.css' %}">
+    <link rel="stylesheet" href="{% site_static 'css/bulma-0.9.4/bulma-tooltip.min.css' %}">
 
     {% block head_js %}
     {% endblock head_js %}
@@ -57,7 +57,7 @@
             style="background-color: #FFDF00; color: black; background-image: none;">
             <div class="hero-body" style="background-color: #FFDF00; color: black; margin-bottom: 20px;">
                 <div class="container">
-                    <img src="{% static 'img/python-utils/apple-touch-icon-144x144-precomposed.png' %}" height="80"
+                    <img src="{% site_static 'img/python-utils/apple-touch-icon-144x144-precomposed.png' %}" height="80"
                         width="80"
                         style="float: left; height: 80px; top: 10px; position: relative; margin-right: 20px; border-radius: 50%; background-color: #363636;" />
                     <div>
@@ -93,19 +93,19 @@
                     <div class="column is-3 is-offset-1">
                         <ul>
                             <li>
-                                <img src="{% static 'img/python-utils/twitter.svg' %}" style="max-height: 1em;" />
+                                <img src="{% site_static 'img/python-utils/twitter.svg' %}" style="max-height: 1em;" />
                                 Built by <a href="https://indieweb.social/@adamghill">@adamghill</a>
                             </li>
                             <li>
-                                <img src="{% static 'img/python-utils/tool.svg' %}" style="max-height: 1em;" />
+                                <img src="{% site_static 'img/python-utils/tool.svg' %}" style="max-height: 1em;" />
                                 Built with <a href="https://www.django-unicorn.com">Unicorn</a>
                             </li>
                             <li>
-                                <img src="{% static 'img/python-utils/github.svg' %}" style="max-height: 1em;" />
+                                <img src="{% site_static 'img/python-utils/github.svg' %}" style="max-height: 1em;" />
                                 <a href="https://github.com/adamghill/adamghill.com">Fork me</a> on GitHub
                             </li>
                             <li>
-                                <img src="{% static 'img/python-utils/heart.svg' %}" style="max-height: 1em;" />
+                                <img src="{% site_static 'img/python-utils/heart.svg' %}" style="max-height: 1em;" />
                                 Sponsor <a href="https://github.com/sponsors/adamghill">@adamghill</a>
                             </li>
                         </ul>
@@ -113,19 +113,19 @@
                     <div class="column is-3 is-offset-1">
                         <ul>
                             <li>
-                                <img src="{% static 'img/python-utils/link.svg' %}" style="max-height: 1em;" />
+                                <img src="{% site_static 'img/python-utils/link.svg' %}" style="max-height: 1em;" />
                                 <a href="https://devmarks.io">https://devmarks.io</a>
                             </li>
                             <li>
-                                <img src="{% static 'img/python-utils/link.svg' %}" style="max-height: 1em;" />
+                                <img src="{% site_static 'img/python-utils/link.svg' %}" style="max-height: 1em;" />
                                 <a href="https://unsuckjs.com">https://unsuckjs.com</a>
                             </li>
                             <li>
-                                <img src="{% static 'img/python-utils/link.svg' %}" style="max-height: 1em;" />
+                                <img src="{% site_static 'img/python-utils/link.svg' %}" style="max-height: 1em;" />
                                 <a href="https://strftime.org/">https://strftime.org/</a>
                             </li>
                             <li>
-                                <img src="{% static 'img/python-utils/link.svg' %}" style="max-height: 1em;" />
+                                <img src="{% site_static 'img/python-utils/link.svg' %}" style="max-height: 1em;" />
                                 <a href="https://pyformat.info/">https://pyformat.info/</a>
                             </li>
                         </ul>
@@ -133,15 +133,15 @@
                     <div class="column is-3 is-offset-1">
                         <ul>
                             <li>
-                                <img src="{% static 'img/python-utils/zap.svg' %}" style="max-height: 1em;" />
+                                <img src="{% site_static 'img/python-utils/zap.svg' %}" style="max-height: 1em;" />
                                 <a href="https://openmoji.org/library/#search=unicorn&emoji=1F984">Unicorn Logo</a>
                             </li>
                             <li>
-                                <img src="{% static 'img/python-utils/feather.svg' %}" style="max-height: 1em;" />
+                                <img src="{% site_static 'img/python-utils/feather.svg' %}" style="max-height: 1em;" />
                                 <a href="https://feathericons.com/">Feather Icons</a>
                             </li>
                             <li>
-                                <img src="{% static 'img/python-utils/layers.svg' %}" style="max-height: 1em;" />
+                                <img src="{% site_static 'img/python-utils/layers.svg' %}" style="max-height: 1em;" />
                                 <a href="https://bulma.io">Bulma CSS</a>
                             </li>
                         </ul>

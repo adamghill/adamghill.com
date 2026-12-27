@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The remix · dj-bebop bonus tracks</title>
+<meta name="description" content="One small Django app written twice: once with stock Django, once with the bonus tracks. See what each library changes, side by side.">
+<meta name="theme-color" content="#F1E9DA">
+<link rel="canonical" href="https://bebop.adamghill.com/remix">
+<link rel="icon" href="{% site_static 'favicon.svg' %}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{% site_static 'apple-touch-icon.png' %}">
+<link rel="preload" href="{% site_static 'fonts/archivo.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% site_static 'fonts/archivo-italic.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% site_static 'styles.css' %}">
+<script src="{% site_static 'nav.js' %}" defer></script>
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bebop.adamghill.com/remix">
+<meta property="og:title" content="The remix · dj-bebop bonus tracks">
+<meta property="og:description" content="One small Django app written twice: stock, and with the bonus tracks.">
+<meta property="og:image" content="https://bebop.adamghill.com{% site_static 'og.png' %}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="site-bar">
+<header class="wrap site-header">
+  <a class="logo" href="/" aria-label="dj-bebop home"><span class="stamp" aria-hidden="true">dj</span><span aria-hidden="true">bebop<span class="dot">.</span></span></a>
+  <nav aria-label="Primary">
+    <a href="/#lineup">Libraries</a>
+    <a href="/#notes">Benchmarks</a>
+    <a href="/#bonus" aria-current="true">Bonus</a>
+    <a class="github" href="https://github.com/adamghill/dj-bebop" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></a>
+    <a class="mono nav-install" href="/#install">uv add dj-bebop</a>
+  </nav>
+</header>
+<div class="sub-bar">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb"><ol><li><a href="/#bonus">Bonus tracks</a></li><li aria-current="page">The remix</li></ol></nav>
+    <nav class="sub-links" aria-label="On this page">
+      <a href="#models">Models</a>
+      <a href="#views">Views</a>
+      <a href="#templates">Templates</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#settings">Settings</a>
+      <a href="#database">Database</a>
+      <a href="#assets">Assets</a>
+    </nav>
+  </div>
+</div>
+</div>
+
+<main id="main">
+
+  <!-- HERO. The code on this page comes from github.com/adamghill/record-shop: update both together. -->
+  <section class="wrap remix-hero">
+    <div>
+      <h1 class="display">Same tune.<br><span class="hl">Two takes.</span></h1>
+      <p class="lede">The <a href="/#bonus">bonus tracks</a> change how you write Django. Here’s an example record shop, written first in stock Django and then with seven other libraries.</p>
+      <div class="ctas">
+        <a class="btn btn--primary" href="https://github.com/adamghill/record-shop">Browse both versions on GitHub →</a>
+      </div>
+    </div>
+    <nav class="setlist" aria-labelledby="setlist-title">
+      <h2 class="mono label" id="setlist-title">What gets remixed</h2>
+      <ol>
+        <li><a href="#models">Models</a><a class="lib" href="https://github.com/adamghill/dj-typed-models">dj-typed-models</a></li>
+        <li><a href="#views">Views</a><a class="lib" href="https://github.com/adamghill/django-fbv">django-fbv</a></li>
+        <li><a href="#templates">Templates</a><a class="lib" href="https://github.com/adamghill/dj-angles">dj-angles</a></li>
+        <li><a href="#tasks">Tasks</a><a class="lib" href="https://github.com/adamghill/dj-raincheck">dj-raincheck</a></li>
+        <li><a href="#settings">Settings</a><a class="lib" href="https://github.com/adamghill/dj-toml-settings">dj-toml-settings</a></li>
+        <li><a href="#database">Database</a><a class="lib" href="https://github.com/adamghill/dj-lite">dj-lite</a></li>
+        <li><a href="#assets">Assets</a><a class="lib" href="https://github.com/adamghill/dj-cinch">dj-cinch</a></li>
+      </ol>
+    </nav>
+  </section>
+
+  <section class="on-deep same" aria-label="How the two versions compare">
+    <div class="wrap">
+      <p>Both versions have the same URLs and the same database migration, and pass the same tests. The code reads differently, but it’s still Django under the hood.</p>
+      <p>Each library works without the others, so take only the ones you like. None of them is part of <span class="bebop">dj-bebop</span>, which speeds up either stock or remixed versions.</p>
+    </div>
+  </section>
+
+  <!-- TAKES: one <article> per library. Highlights (<mark>) show what the library adds. -->
+  <div class="wrap takes">
+
+    <article class="take" id="models">
+      <header class="take-head">
+        <h2>Models</h2>
+        <p><a href="https://github.com/adamghill/dj-typed-models">dj-typed-models</a> <span class="mono tag--new">Experimental</span><br>A library that reads fields from type annotations. <code>str</code> becomes a <code>CharField</code>, and <code>int | None</code> becomes a nullable <code>IntegerField</code>. <code>makemigrations</code> finds no difference between the two.</p>
+      </header>
+      <div class="pair">
+        <figure>
+          <figcaption class="mono">Stock <span>records/models.py</span></figcaption>
+<pre class="mono" tabindex="0"><code>class Record(models.Model):
+    title = models.CharField(max_length=255)
+    artist = models.ForeignKey(
+        Artist,
+        on_delete=models.CASCADE,
+        related_name="records",
+    )
+    year = models.IntegerField(null=True, blank=True)
+    format = models.CharField(
+        max_length=5,
+        choices=Format.choices,
+        default=Format.VINYL,
+    )
+
+    class Meta:
+        ordering = ["title"]</code></pre>
+        </figure>
+        <figure class="is-remix">
+          <figcaption class="mono">Remix <span>records/models.py</span></figcaption>
+<pre class="mono" tabindex="0"><code>class Record(<mark>TypedModel, ordering=["title"]</mark>):
+    title<mark>: str</mark>
+    artist<mark>: Artist</mark> = ForeignKey(related_name="records")
+    year<mark>: int | None</mark> = None
+    format<mark>: Format</mark> = Format.VINYL</code></pre>
+        </figure>
+      </div>
+    </article>
+
+    <article class="take" id="views">
+      <header class="take-head">
+        <h2>Views</h2>
+        <p><a href="https://django-fbv.adamghill.com">django-fbv</a> Decorators for function-based views. The view returns its data, and the decorator says whether that becomes HTML or JSON. Its middleware adds <code>request.is_post</code>.</p>
+      </header>
+      <div class="pair">
+        <figure>
+          <figcaption class="mono">Stock <span>records/views.py</span></figcaption>
+<pre class="mono" tabindex="0"><code>def record_list(request):
+    records = Record.objects.select_related("artist")
+
+    return render(
+        request,
+        "records/record_list.html",
+        {"records": records},
+    )
+
+
+def record_json(request):
+    records = Record.objects.values(
+        "id", "title", "year", "format"
+    )
+
+    return JsonResponse(list(records), safe=False)</code></pre>
+        </figure>
+        <figure class="is-remix">
+          <figcaption class="mono">Remix <span>records/views.py</span></figcaption>
+<pre class="mono" tabindex="0"><code><mark>@render_html("records/record_list.html")</mark>
+def record_list(request):
+    return {
+        "records": Record.objects.select_related("artist")
+    }
+
+
+<mark>@render_json</mark>
+def record_json(request):
+    return Record.objects.values(
+        "id", "title", "year", "format"
+    )</code></pre>
+        </figure>
+      </div>
+    </article>
+
+    <article class="take" id="templates">
+      <header class="take-head">
+        <h2>Templates</h2>
+        <p><a href="https://dj-angles.adamghill.com">dj-angles</a> Loops, conditions and includes written as HTML tags and attributes. A template loader turns them into ordinary Django template code, so filters, tags and <code>{% verbatim %}{{ }}{% endverbatim %}</code> still work.</p>
+      </header>
+      <div class="pair">
+        <figure>
+          <figcaption class="mono">Stock <span>record_list.html</span></figcaption>
+{% verbatim %}<pre class="mono" tabindex="0"><code>&lt;ul class="records"&gt;
+  {% for record in records %}
+  &lt;li&gt;
+    …
+    {% if record.year %}
+    &lt;span class="year"&gt;({{ record.year }})&lt;/span&gt;
+    {% endif %}
+  &lt;/li&gt;
+  {% empty %}
+  &lt;li&gt;The crates are empty.&lt;/li&gt;
+  {% endfor %}
+&lt;/ul&gt;</code></pre>{% endverbatim %}
+        </figure>
+        <figure class="is-remix">
+          <figcaption class="mono">Remix <span>record_list.html</span></figcaption>
+{% verbatim %}<pre class="mono" tabindex="0"><code>&lt;ul class="records"&gt;
+  &lt;li <mark>dj-for="record in records"</mark>&gt;
+    …
+    &lt;span <mark>dj-if="record.year"</mark> class="year"&gt;
+      ({{ record.year }})
+    &lt;/span&gt;
+  &lt;/li&gt;
+  &lt;li <mark>dj-empty</mark>&gt;The crates are empty.&lt;/li&gt;
+&lt;/ul&gt;</code></pre>{% endverbatim %}
+        </figure>
+      </div>
+      <div class="pair">
+        <figure>
+          <figcaption class="mono">Stock <span>record_detail.html</span></figcaption>
+{% verbatim %}<pre class="mono" tabindex="0"><code>{% if record.year %}
+  {{ record.year }}
+{% else %}
+  year unknown
+{% endif %}
+
+{% include "records/_review.html" %}
+
+&lt;form method="post"&gt;
+  {% csrf_token %}
+  {{ form.as_p }}
+  &lt;button&gt;Add review&lt;/button&gt;
+&lt;/form&gt;</code></pre>{% endverbatim %}
+        </figure>
+        <figure class="is-remix">
+          <figcaption class="mono">Remix <span>record_detail.html</span></figcaption>
+{% verbatim %}<pre class="mono" tabindex="0"><code>{{ record.year <mark>or 'year unknown'</mark> }}
+
+<mark>&lt;dj-records/review no-wrap /&gt;</mark>
+
+<mark>&lt;dj-form</mark> method="post" <mark>csrf&gt;</mark>
+  {{ form.as_p }}
+  &lt;button&gt;Add review&lt;/button&gt;
+<mark>&lt;/dj-form&gt;</mark></code></pre>{% endverbatim %}
+        </figure>
+      </div>
+    </article>
+
+    <article class="take" id="tasks">
+      <header class="take-head">
+        <h2>Tasks</h2>
+        <p><a href="https://github.com/adamghill/dj-raincheck">dj-raincheck</a> Runs a function in a thread after the response has gone out, so visitors stop waiting on external services. There is no worker or broker to run. Django has its own <a href="https://docs.djangoproject.com/en/stable/topics/tasks/">Tasks framework</a>, but its built-in backends don’t run work in the background. dj-raincheck includes one that does, if you’d rather write Django tasks.</p>
+      </header>
+      <div class="pair">
+        <figure>
+          <figcaption class="mono">Stock <span>emails.py, views.py</span></figcaption>
+<pre class="mono" tabindex="0"><code>def send_review_email(title, name):
+    send_mail(…)
+
+
+# in the view: the visitor waits for this
+send_review_email(record.title, review.name)</code></pre>
+        </figure>
+        <figure class="is-remix">
+          <figcaption class="mono">Remix <span>emails.py, views.py</span></figcaption>
+<pre class="mono" tabindex="0"><code><mark>@raincheck</mark>
+def send_review_email(title, name):
+    send_mail(…)
+
+
+# in the view: sent after the response
+send_review_email<mark>.schedule</mark>(record.title, review.name)</code></pre>
+        </figure>
+      </div>
+      <p class="caveat"><b>When not to use it:</b> the work isn’t stored anywhere, so an email is lost if the process stops first. Use a task queue for anything you can’t afford to lose.</p>
+    </article>
+
+    <article class="take" id="settings">
+      <header class="take-head">
+        <h2>Settings</h2>
+        <p><a href="https://github.com/adamghill/dj-toml-settings">dj-toml-settings</a> Reads Django settings from a TOML file. Environment variables have their own syntax, and each environment gets a section instead of an <code>if</code>.</p>
+      </header>
+      <div class="pair">
+        <figure>
+          <figcaption class="mono">Stock <span>config/settings.py</span></figcaption>
+<pre class="mono" tabindex="0"><code>ENVIRONMENT = os.environ.get(
+    "ENVIRONMENT", "development"
+)
+DEBUG = ENVIRONMENT != "production"
+SECRET_KEY = os.environ.get(
+    "SECRET_KEY", "example-only"
+)
+ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+if ENVIRONMENT == "production":
+    ALLOWED_HOSTS.append("records.example.com")</code></pre>
+        </figure>
+        <figure class="is-remix">
+          <figcaption class="mono">Remix <span>django.toml</span></figcaption>
+<pre class="mono" tabindex="0"><code>[tool.django]
+DEBUG = true
+ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+
+[tool.django.SECRET_KEY]
+<mark>"$env"</mark> = "SECRET_KEY"
+<mark>"$default"</mark> = "example-only"
+
+<mark>[tool.django.envs.production]</mark>
+DEBUG = false
+ALLOWED_HOSTS = { <mark>"$insert"</mark> = "records.example.com" }</code></pre>
+        </figure>
+      </div>
+    </article>
+
+    <article class="take" id="database">
+      <header class="take-head">
+        <h2>Database</h2>
+        <p><a href="https://github.com/adamghill/dj-lite">dj-lite</a> SQLite settings tuned for production, in a database backend. Set <code>OPTIONS</code> to change any of them.</p>
+      </header>
+      <div class="pair">
+        <figure>
+          <figcaption class="mono">Stock <span>config/settings.py</span></figcaption>
+<pre class="mono" tabindex="0"><code>DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
+        "OPTIONS": {
+            "transaction_mode": "IMMEDIATE",
+            "timeout": 5,
+            "init_command": (
+                "PRAGMA journal_mode=WAL;"
+                "PRAGMA synchronous=NORMAL;"
+                "PRAGMA temp_store=MEMORY;"
+                "PRAGMA mmap_size=134217728;"
+                "PRAGMA journal_size_limit=27103364;"
+                "PRAGMA cache_size=2000;"
+            ),
+        },
+    },
+}</code></pre>
+        </figure>
+        <figure class="is-remix">
+          <figcaption class="mono">Remix <span>django.toml</span></figcaption>
+<pre class="mono" tabindex="0"><code>[tool.django.DATABASES.default]
+ENGINE = <mark>"dj_lite.backend"</mark>
+NAME = { "$path" = "db.sqlite3" }</code></pre>
+        </figure>
+      </div>
+    </article>
+
+    <article class="take" id="assets">
+      <header class="take-head">
+        <h2>Assets</h2>
+        <p><a href="https://github.com/adamghill/dj-cinch">dj-cinch</a> Combines a template’s CSS or JavaScript into one file with a hash in its name, so browsers can cache it. It only does this when <code>DEBUG</code> is off.</p>
+      </header>
+      <div class="pair">
+        <figure>
+          <figcaption class="mono">Stock <span>base.html</span></figcaption>
+{% verbatim %}<pre class="mono" tabindex="0"><code>{% load static %}
+
+&lt;link rel="stylesheet"
+      href="{% static 'css/base.css' %}"&gt;
+&lt;link rel="stylesheet"
+      href="{% static 'css/records.css' %}"&gt;
+
+&lt;!-- In production: two requests --&gt;
+/static/css/base.css
+/static/css/records.css</code></pre>{% endverbatim %}
+        </figure>
+        <figure class="is-remix">
+          <figcaption class="mono">Remix <span>base.html</span></figcaption>
+{% verbatim %}<pre class="mono" tabindex="0"><code>{% load static <mark>compress</mark> %}
+
+<mark>{% compress css %}</mark>
+&lt;link rel="stylesheet"
+      href="{% static 'css/base.css' %}"&gt;
+&lt;link rel="stylesheet"
+      href="{% static 'css/records.css' %}"&gt;
+<mark>{% endcompress %}</mark>
+
+&lt;!-- In production: one request --&gt;
+/static/CACHE/css/output.ac855a11acd5.css</code></pre>{% endverbatim %}
+        </figure>
+      </div>
+    </article>
+  </div>
+
+  <!-- RUN IT -->
+  <section class="bonus" id="run" aria-labelledby="run-title">
+    <div class="wrap run">
+      <div class="run-copy">
+        <h2 class="display" id="run-title">Play both takes</h2>
+        <p>The <code>stock/</code> and <code>remix/</code> folders have the same layout, so you can compare them file by file. One test file covers both.</p>
+        <a class="btn btn--primary" href="https://github.com/adamghill/record-shop">See the full code on GitHub →</a>
+        <p class="more">Other bonus tracks, such as <a class="bebop" href="https://www.django-unicorn.com">django-unicorn</a> and <a class="bebop" href="https://coltrane.readthedocs.io/en/stable/">coltrane</a>, didn’t fit an app this small. <a href="/#bonus">See the full list</a>.</p>
+      </div>
+<pre class="mono terminal" tabindex="0"><code>$ git clone https://github.com/adamghill/record-shop
+$ cd record-shop
+$ just sync
+
+$ just serve stock
+$ just serve remix
+
+<span class="c"># the same tests against both</span>
+$ just test
+
+<span class="c"># compare every file</span>
+$ git diff --no-index stock remix</code></pre>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap site-footer">
+  <div>
+    <div class="logo logo--big" role="img" aria-label="dj-bebop"><span class="stamp">dj</span><span>bebop<span class="dot">.</span></span></div>
+    <p class="tagline">Same Django. Faster tempo.</p>
+    <p class="mono legal">Django is a registered trademark of the Django Software Foundation. dj-bebop is an independent project.</p>
+  </div>
+  <nav aria-label="Footer">
+    <a href="https://github.com/adamghill/dj-mint">dj-mint</a>
+    <a href="https://github.com/adamghill/dj-fresco">dj-fresco</a>
+    <a href="https://github.com/adamghill/dj-spry">dj-spry</a>
+    <a class="github" href="https://github.com/adamghill/dj-bebop" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></a>
+    <a href="https://adamghill.com">adamghill.com</a>
+    <a href="https://github.com/adamghill">@adamghill</a>
+  </nav>
+</footer>
+</body>
+</html>

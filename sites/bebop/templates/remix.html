@@ -300,7 +300,7 @@ ALLOWED_HOSTS = { <mark>"$insert"</mark> = "records.example.com" }</code></pre>
     <article class="take" id="database">
       <header class="take-head">
         <h2>Database</h2>
-        <p><a href="https://github.com/adamghill/dj-lite">dj-lite</a> SQLite settings tuned for production, in a database backend. Set <code>OPTIONS</code> to change any of them.</p>
+        <p><a href="https://github.com/adamghill/dj-lite">dj-lite</a> SQLite settings tuned for production, in a database backend. Set <code>OPTIONS</code> to change any of them. (The example app has this in its <code>django.toml</code>.)</p>
       </header>
       <div class="pair">
         <figure>
@@ -325,10 +325,14 @@ ALLOWED_HOSTS = { <mark>"$insert"</mark> = "records.example.com" }</code></pre>
 }</code></pre>
         </figure>
         <figure class="is-remix">
-          <figcaption class="mono">Remix <span>django.toml</span></figcaption>
-<pre class="mono" tabindex="0"><code>[tool.django.DATABASES.default]
-ENGINE = <mark>"dj_lite.backend"</mark>
-NAME = { "$path" = "db.sqlite3" }</code></pre>
+          <!-- record-shop has this in django.toml. Here it's settings.py, so only dj-lite differs. -->
+          <figcaption class="mono">Remix <span>config/settings.py</span></figcaption>
+<pre class="mono" tabindex="0"><code>DATABASES = {
+    "default": {
+        "ENGINE": <mark>"dj_lite.backend"</mark>,
+        "NAME": BASE_DIR / "db.sqlite3",
+    },
+}</code></pre>
         </figure>
       </div>
     </article>

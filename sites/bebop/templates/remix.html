@@ -12,6 +12,8 @@
 <link rel="preload" href="{% site_static 'fonts/archivo.woff2' %}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{% site_static 'fonts/archivo-italic.woff2' %}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{% site_static 'styles.css' %}">
+<script>document.documentElement.classList.add("js")</script>
+<script src="{% site_static 'tabs.js' %}" defer></script>
 <script src="{% site_static 'nav.js' %}" defer></script>
 
 <meta property="og:type" content="website">
@@ -170,66 +172,161 @@ def record_json(request):
     <article class="take" id="templates">
       <header class="take-head">
         <h2>Templates</h2>
-        <p><a href="https://dj-angles.adamghill.com">dj-angles</a> Loops, conditions and includes written as HTML tags and attributes. A template loader turns them into ordinary Django template code, so filters, tags and <code>{% verbatim %}{{ }}{% endverbatim %}</code> still work.</p>
+        <p><a href="https://dj-angles.adamghill.com">dj-angles</a> Loops, conditions and components written as HTML tags and attributes. A template loader turns them into ordinary Django template code, so filters, tags and <code>{% verbatim %}{{ }}{% endverbatim %}</code> still work.</p>
       </header>
-      <div class="pair">
-        <figure>
-          <figcaption class="mono">Stock <span>record_list.html</span></figcaption>
-{% verbatim %}<pre class="mono" tabindex="0"><code>&lt;ul class="records"&gt;
-  {% for record in records %}
-  &lt;li&gt;
-    …
-    {% if record.year %}
-    &lt;span class="year"&gt;({{ record.year }})&lt;/span&gt;
-    {% endif %}
-  &lt;/li&gt;
-  {% empty %}
-  &lt;li&gt;The crates are empty.&lt;/li&gt;
-  {% endfor %}
-&lt;/ul&gt;</code></pre>{% endverbatim %}
-        </figure>
-        <figure class="is-remix">
-          <figcaption class="mono">Remix <span>record_list.html</span></figcaption>
-{% verbatim %}<pre class="mono" tabindex="0"><code>&lt;ul class="records"&gt;
-  &lt;li <mark>dj-for="record in records"</mark>&gt;
-    …
-    &lt;span <mark>dj-if="record.year"</mark> class="year"&gt;
-      ({{ record.year }})
-    &lt;/span&gt;
-  &lt;/li&gt;
-  &lt;li <mark>dj-empty</mark>&gt;The crates are empty.&lt;/li&gt;
-&lt;/ul&gt;</code></pre>{% endverbatim %}
-        </figure>
-      </div>
-      <div class="pair">
-        <figure>
-          <figcaption class="mono">Stock <span>record_detail.html</span></figcaption>
-{% verbatim %}<pre class="mono" tabindex="0"><code>{% if record.year %}
+      <!-- tabs.js turns these panels into tabs. Without it they show one after another. -->
+      <div data-tabs aria-label="Template examples">
+        <section class="tab" id="components">
+          <h3>Components</h3>
+          <p class="tab-note">Any template can be used as an HTML tag. The output is wrapped in an element with the same name, <code>&lt;dj-records-review&gt;</code> here, which is handy for CSS and dev tools. Add <code>no-wrap</code> to leave it out.</p>
+          <div class="pair">
+          <figure>
+            <figcaption class="mono">Stock <span>_review.html, _reviews.html</span></figcaption>
+{% verbatim %}<pre class="mono" tabindex="0"><code>&lt;!-- _review.html: the component, the same in both --&gt;
+&lt;article class="review"&gt;
+  &lt;h3&gt;{{ review.name }}: {{ review.rating }}/5&lt;/h3&gt;
+  &lt;p&gt;{{ review.body }}&lt;/p&gt;
+&lt;/article&gt;
+
+&lt;!-- _reviews.html --&gt;
+{% for review in record.reviews.all %}
+  {% include "records/_review.html" %}
+{% empty %}
+  &lt;p&gt;No reviews yet.&lt;/p&gt;
+{% endfor %}</code></pre>{% endverbatim %}
+          </figure>
+          <figure class="is-remix">
+            <figcaption class="mono">Remix <span>_review.html, _reviews.html</span></figcaption>
+{% verbatim %}<pre class="mono" tabindex="0"><code>&lt;!-- _review.html: the component, the same in both --&gt;
+&lt;article class="review"&gt;
+  &lt;h3&gt;{{ review.name }}: {{ review.rating }}/5&lt;/h3&gt;
+  &lt;p&gt;{{ review.body }}&lt;/p&gt;
+&lt;/article&gt;
+
+&lt;!-- _reviews.html --&gt;
+<mark>&lt;dj-records/review dj-for="review in record.reviews.all" /&gt;</mark>
+&lt;p <mark>dj-empty</mark>&gt;No reviews yet.&lt;/p&gt;</code></pre>{% endverbatim %}
+          </figure>
+          </div>
+        </section>
+        <section class="tab" id="conditionals">
+          <h3>Conditionals</h3>
+          <div class="pair">
+          <figure>
+            <figcaption class="mono">Stock <span>record_list.html, record_detail.html</span></figcaption>
+{% verbatim %}<pre class="mono" tabindex="0"><code>&lt;!-- record_list.html --&gt;
+{% if record.year %}
+&lt;span class="year"&gt;({{ record.year }})&lt;/span&gt;
+{% endif %}
+
+&lt;!-- record_detail.html --&gt;
+{% if record.year %}
   {{ record.year }}
 {% else %}
   year unknown
-{% endif %}
+{% endif %}</code></pre>{% endverbatim %}
+          </figure>
+          <figure class="is-remix">
+            <figcaption class="mono">Remix <span>record_list.html, record_detail.html</span></figcaption>
+{% verbatim %}<pre class="mono" tabindex="0"><code>&lt;!-- record_list.html --&gt;
+&lt;span <mark>dj-if="record.year"</mark> class="year"&gt;
+  ({{ record.year }})
+&lt;/span&gt;
 
-{% include "records/_review.html" %}
+&lt;!-- record_detail.html --&gt;
+{{ record.year <mark>or 'year unknown'</mark> }}</code></pre>{% endverbatim %}
+          </figure>
+          </div>
+        </section>
+        <section class="tab" id="methods">
+          <h3>Method calls</h3>
+          <p class="tab-note">Django templates can’t pass arguments to a method, so in stock the view has to call it. With <code>&lt;dj-call&gt;</code> the template can: <code>code</code> is the call, and <code>as</code> names the result.</p>
+          <div class="pair">
+          <figure>
+            <figcaption class="mono">Stock <span>models.py, views.py, record_detail.html</span></figcaption>
+{% verbatim %}<pre class="mono" tabindex="0"><code># models.py: a method on Record
+def more_by_artist(self, limit):
+    return self.artist.records.exclude(pk=self.pk)[:limit]
 
-&lt;form method="post"&gt;
-  {% csrf_token %}
-  {{ form.as_p }}
-  &lt;button&gt;Add review&lt;/button&gt;
-&lt;/form&gt;</code></pre>{% endverbatim %}
-        </figure>
-        <figure class="is-remix">
-          <figcaption class="mono">Remix <span>record_detail.html</span></figcaption>
-{% verbatim %}<pre class="mono" tabindex="0"><code>{{ record.year <mark>or 'year unknown'</mark> }}
+# views.py: call it and pass the result along
+return render(request, template, {
+    "record": record,
+    "form": form,
+    "more": record.more_by_artist(limit=3),
+})
 
-<mark>&lt;dj-records/review no-wrap /&gt;</mark>
+&lt;!-- record_detail.html --&gt;
+{% for other in more %}
+&lt;li&gt;… {{ other.title }} …&lt;/li&gt;
+{% endfor %}</code></pre>{% endverbatim %}
+          </figure>
+          <figure class="is-remix">
+            <figcaption class="mono">Remix <span>models.py, record_detail.html</span></figcaption>
+{% verbatim %}<pre class="mono" tabindex="0"><code># models.py: a method on Record
+def more_by_artist(self, limit):
+    return self.artist.records.exclude(pk=self.pk)[:limit]
 
-<mark>&lt;dj-form</mark> method="post" <mark>csrf&gt;</mark>
-  {{ form.as_p }}
-  &lt;button&gt;Add review&lt;/button&gt;
-<mark>&lt;/dj-form&gt;</mark></code></pre>{% endverbatim %}
-        </figure>
+&lt;!-- record_detail.html: call it here --&gt;
+<mark>&lt;dj-call code="record.more_by_artist(limit=3)" as="more" /&gt;</mark>
+
+&lt;li <mark>dj-for="other in more"</mark>&gt;… {{ other.title }} …&lt;/li&gt;</code></pre>{% endverbatim %}
+          </figure>
+          </div>
+        </section>
+        <section class="tab" id="ajax">
+          <h3>AJAX forms</h3>
+          <p class="tab-note">Adding a review swaps in new HTML without reloading the page, and the form still works without JavaScript. In both versions the view returns only <code>_reviews.html</code> for these requests. The remix also needs <code>RequestAJAXMiddleware</code> for <code>request.is_ajax</code>, and <code>{% verbatim %}{% dj_angles_scripts %}{% endverbatim %}</code> in the base template.</p>
+          <div class="pair">
+          <figure>
+            <figcaption class="mono">Stock <span>_reviews.html, reviews.js</span></figcaption>
+{% verbatim %}<pre class="mono" tabindex="0"><code>&lt;!-- _reviews.html --&gt;
+&lt;section id="reviews"&gt;
+  …
+  &lt;form method="post"&gt;
+    {% csrf_token %}
+    {{ form.as_p }}
+    &lt;button&gt;Add review&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/section&gt;
+
+// reviews.js
+document.addEventListener("submit", async (event) =&gt; {
+  const reviews = event.target.closest("#reviews");
+  if (!reviews) return;
+  event.preventDefault();
+
+  if (reviews.inert) return;
+  reviews.inert = true;
+  try {
+    const response = await fetch(event.target.action, {
+      method: "POST",
+      headers: { "X-Requested-With": "XMLHttpRequest" },
+      body: new FormData(event.target),
+    });
+    if (!response.ok) throw new Error(response.statusText);
+    reviews.outerHTML = await response.text();
+  } catch (error) {
+    console.warn(error);
+  } finally {
+    reviews.inert = false;
+  }
+});</code></pre>{% endverbatim %}
+          </figure>
+          <figure class="is-remix">
+            <figcaption class="mono">Remix <span>_reviews.html</span></figcaption>
+{% verbatim %}<pre class="mono" tabindex="0"><code>&lt;!-- _reviews.html --&gt;
+<mark>&lt;ajax-form&gt;</mark>
+  …
+  <mark>&lt;dj-form</mark> method="post" <mark>csrf&gt;</mark>
+    {{ form.as_p }}
+    &lt;button&gt;Add review&lt;/button&gt;
+  <mark>&lt;/dj-form&gt;</mark>
+<mark>&lt;/ajax-form&gt;</mark></code></pre>{% endverbatim %}
+          </figure>
+          </div>
+        </section>
       </div>
+      <p class="caveat"><b>Also in dj-angles:</b> <a href="https://dj-angles.adamghill.com/en/latest/components/#slots">slots</a>, <a href="https://dj-angles.adamghill.com/en/latest/error-boundaries/">error boundaries</a>, <a href="https://dj-angles.adamghill.com/en/latest/components/#css-scoping">scoped CSS</a>, <code>&lt;dj-partial&gt;</code> for Django’s <a href="https://docs.djangoproject.com/en/stable/ref/templates/language/#template-partials">template partials</a>, support for <a href="https://dj-angles.adamghill.com/en/latest/integrations/django-components/">django-components</a>, <a href="https://dj-angles.adamghill.com/en/latest/integrations/django-bird/">django-bird</a> and more.</p>
     </article>
 
     <article class="take" id="tasks">

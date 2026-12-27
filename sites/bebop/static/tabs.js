@@ -1,8 +1,8 @@
-// Turns each [data-tabs] group of .feat panels into tabs. Without this script
+// Turns each [data-tabs] group of .feat or .tab panels into tabs. Without this script
 // every panel shows, one after another. Each panel's <h3> becomes its tab's label.
 (function () {
   document.querySelectorAll("[data-tabs]").forEach(function (group) {
-    var panels = Array.prototype.slice.call(group.querySelectorAll(":scope > .feat"));
+    var panels = Array.prototype.slice.call(group.querySelectorAll(":scope > .feat, :scope > .tab"));
     if (panels.length < 2) return;
 
     var list = document.createElement("div");

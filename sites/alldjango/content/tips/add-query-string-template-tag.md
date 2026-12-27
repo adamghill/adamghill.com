@@ -5,7 +5,7 @@ description: How to dynamically update URLs with a template tag.
 tags: django,templatetag
 ---
 
-On [devmarks.io](https://devmarks.io) I have a side bar with tags that, when clicked, filter the current list of bookmarks. I use querystrings for those filters so I needed a way to dynamically make links add a querystring to the current url.
+On devmarks.io I have a side bar with tags that, when clicked, filter the current list of bookmarks. I use querystrings for those filters so I needed a way to dynamically make links add a querystring to the current url.
 
 The following example is how the template tag works in a template.
 

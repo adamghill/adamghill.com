@@ -6,6 +6,9 @@ The [dj-bebop](https://github.com/adamghill/dj-bebop) homepage. Run it with `jus
   When they change, update the ticker, the tabs, the liner notes and the hero sleeve. The comments
   next to the bars and meters say how their sizes are worked out. Django renders this file, so code
   samples with `{{ }}` or `{% %}` need `{% verbatim %}`.
+- `templates/remix.html`: `/remix`, one app in stock Django and with the bonus tracks. Its code is
+  excerpted from [record-shop](https://github.com/adamghill/record-shop), so change both together.
+  Its second nav bar lists its sections.
 - `static/styles.css`: everything visual. Colors are CSS variables at the top (`--accent` is
   saffron, `--deep` is petrol green).
 - `static/tabs.js`: turns the "Nothing to rewrite" panels into tabs. Without JavaScript the panels
@@ -35,4 +38,5 @@ and a tab in "Nothing to rewrite" if it speeds up something people can see.
 
 Other Django libraries that add features rather than speed. They are not installed by dj-bebop.
 Add a row to Side C (building) or Side D (running), renumber the tracks after it, and update the
-track count above the heading.
+track count above the heading. If `/remix` has a section for the library, add a
+`to-remix` link to it.

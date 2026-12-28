@@ -4,7 +4,7 @@
 > ago and never looked back. `alldjango` includes all the hard-won experience I've gained over the years building
 > production-scale Django websites.
 
-> Feel free to reach out to [me on Mastodon](https://indieweb.social.com/@adamghill) or make a [GitHub
+> Feel free to reach out to [me on Mastodon](https://indieweb.social/@adamghill) or make a [GitHub
 > Issue](https://github.com/adamghill/alldjango.com/issues) with questions, comments, or bitter
 > invectives.
 
@@ -15,7 +15,7 @@
 ### Some of my side projects
 
 - [filmcliq.com](https://filmcliq.com/): Follow films and get recommendations
-- [python-utils.adamghill.com](https://python-utils.adamghill.com/): The online playground for Python utilities
+- [python-utils](https://adamghill.com/python-utils): The online playground for Python utilities
 
 ### Some of my OSS libraries
 

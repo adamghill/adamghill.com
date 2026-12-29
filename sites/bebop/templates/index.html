@@ -60,19 +60,19 @@
 
     <figure class="sleeve">
       <div class="mono sleeve-top"><span>Side A · django-asv</span></div>
-      <div class="sleeve-big">5.5×</div>
+      <div class="sleeve-big">6.3×</div>
       <div class="sleeve-sub">faster form rendering</div>
-      <!-- Widths are each speed ÷ 5.5. -->
+      <!-- Widths are each speed ÷ 6.3. -->
       <ol class="bars mono">
-        <li class="is-stock"><span>Stock Django</span><span class="bar" style="--w:18%;--i:0" aria-hidden="true"></span><b>1×</b></li>
-        <li><span>10-field form</span><span class="bar" style="--w:100%;--i:1" aria-hidden="true"></span><b>5.5×</b></li>
-        <li><span>1-field form</span><span class="bar" style="--w:91%;--i:2" aria-hidden="true"></span><b>5.0×</b></li>
-        <li><span>select_related()</span><span class="bar" style="--w:60%;--i:3" aria-hidden="true"></span><b>3.3×</b></li>
-        <li><span>get()</span><span class="bar" style="--w:55%;--i:4" aria-hidden="true"></span><b>3.0×</b></li>
-        <li><span>filter()</span><span class="bar" style="--w:55%;--i:5" aria-hidden="true"></span><b>3.0×</b></li>
-        <li><span>iterator()</span><span class="bar" style="--w:44%;--i:6" aria-hidden="true"></span><b>2.4×</b></li>
-        <li><span>values()</span><span class="bar" style="--w:22%;--i:7" aria-hidden="true"></span><b>1.2×</b></li>
-        <li><span>filter().delete()</span><span class="bar" style="--w:15%;--i:8" aria-hidden="true"></span><b>0.85×</b></li>
+        <li class="is-stock"><span>Stock Django</span><span class="bar" style="--w:16%;--i:0" aria-hidden="true"></span><b>1×</b></li>
+        <li><span>10-field form</span><span class="bar" style="--w:100%;--i:1" aria-hidden="true"></span><b>6.3×</b></li>
+        <li><span>1-field form</span><span class="bar" style="--w:89%;--i:2" aria-hidden="true"></span><b>5.6×</b></li>
+        <li><span>select_related()</span><span class="bar" style="--w:52%;--i:3" aria-hidden="true"></span><b>3.3×</b></li>
+        <li><span>filter()</span><span class="bar" style="--w:48%;--i:4" aria-hidden="true"></span><b>3.0×</b></li>
+        <li><span>get()</span><span class="bar" style="--w:46%;--i:5" aria-hidden="true"></span><b>2.9×</b></li>
+        <li><span>iterator()</span><span class="bar" style="--w:37%;--i:6" aria-hidden="true"></span><b>2.3×</b></li>
+        <li><span>values()</span><span class="bar" style="--w:19%;--i:7" aria-hidden="true"></span><b>1.2×</b></li>
+        <li><span>filter().delete()</span><span class="bar" style="--w:14%;--i:8" aria-hidden="true"></span><b>0.86×</b></li>
       </ol>
       <figcaption class="mono">Speed compared with stock Django, on Django’s own benchmarks. Longer is faster.</figcaption>
     </figure>
@@ -81,10 +81,10 @@
   <!-- TICKER -->
   <div class="ticker">
     <ul class="wrap mono">
-      <li><b>5.5×</b> 10-field form</li>
+      <li><b>6.3×</b> 10-field form</li>
       <li><b>3.3×</b> select_related()</li>
-      <li><b>3.0×</b> get()</li>
-      <li><b>2.16×</b> admin change form</li>
+      <li><b>2.10×</b> admin changelist</li>
+      <li><b>1.85×</b> JsonResponse</li>
       <li><b>0</b> lines of your code changed</li>
     </ul>
   </div>
@@ -104,7 +104,7 @@
           <div class="mono label">Played by <b>dj-mint</b></div>
           <div class="feat-big">3.3×</div>
           <div class="feat-big-label">faster select_related()</div>
-          <p>Model instances are hydrated in Rust and compiled SQL is reused. get() and filter() run 3× faster on Django’s own benchmarks.</p>
+          <p>Model instances are hydrated in Rust and compiled SQL is reused. get() and filter() run about 3× faster on Django’s own benchmarks.</p>
         </div>
         <div class="feat-code">
           <span class="mono badge">Unchanged</span>
@@ -124,7 +124,7 @@ recent = Book.objects.filter(
         <div class="feat-copy">
           <h3>Forms</h3>
           <div class="mono label">Played by <b>dj-fresco</b></div>
-          <div class="feat-big">5.5×</div>
+          <div class="feat-big">6.3×</div>
           <div class="feat-big-label">faster 10-field form render</div>
           <p>Input widgets, dates and numbers are rendered without the template round-trip, and the markup doesn’t change.</p>
         </div>
@@ -144,9 +144,9 @@ recent = Book.objects.filter(
         <div class="feat-copy">
           <h3>Admin</h3>
           <div class="mono label">Played by <b>dj-mint + dj-fresco</b></div>
-          <div class="feat-big">2.16×</div>
-          <div class="feat-big-label">faster change form with 10 inlines</div>
-          <p>The admin spends its time rendering, so both players pitch in. A 100-row list_editable changelist renders 300 widgets, now 1.86× faster.</p>
+          <div class="feat-big">2.10×</div>
+          <div class="feat-big-label">faster 100-row changelist</div>
+          <p>The admin spends its time rendering, so both players pitch in. That list_editable changelist renders 300 widgets. A change form with 10 inlines is 1.96× faster.</p>
         </div>
         <div class="feat-code">
           <span class="mono badge">Unchanged</span>
@@ -155,6 +155,25 @@ class BookAdmin(admin.ModelAdmin):
     list_display = ["title", "author", "price"]
     list_editable = ["price"]
     inlines = [ReviewInline]</code></pre>
+        </div>
+      </article>
+
+      <article class="feat" id="json">
+        <div class="feat-copy">
+          <h3>JSON</h3>
+          <div class="mono label">Played by <b>dj-encore + dj-mint</b></div>
+          <div class="feat-big">1.85×</div>
+          <div class="feat-big-label">faster 1,000-row JsonResponse</div>
+          <p>Django’s JSON encoder runs in Rust, which helps most with datetimes, Decimals and UUIDs. json_script and JSONField(encoder=DjangoJSONEncoder) get faster too.</p>
+        </div>
+        <div class="feat-code">
+          <span class="mono badge">Unchanged</span>
+<pre class="mono"><code>def order_list(request):
+    orders = Order.objects.values(
+        "uuid", "customer", "total", "created",
+    )
+
+    return JsonResponse({"results": list(orders)})</code></pre>
         </div>
       </article>
 
@@ -201,6 +220,12 @@ $ uv run manage.py dev 0.0.0.0:8000</code></pre>
           <span class="body">&lt;input&gt; widgets and date and number formatting, rendered faster.</span>
         </li>
         <li>
+          <a class="name" href="https://github.com/adamghill/dj-encore">dj-encore</a>
+          <span class="mono role">JSON</span>
+          <span class="mono tag tag--alpha">alpha</span>
+          <span class="body">DjangoJSONEncoder in Rust, for JsonResponse, json_script and JSONField.</span>
+        </li>
+        <li>
           <a class="name" href="https://github.com/adamghill/dj-spry">dj-spry</a>
           <span class="mono role">runserver</span>
           <span class="mono tag">dev only</span>
@@ -211,27 +236,27 @@ $ uv run manage.py dev 0.0.0.0:8000</code></pre>
     </div>
   </section>
 
-  <!-- LINER NOTES: from the README's admin benchmark. Meter width = (speedup − 1) ÷ 1.16. -->
+  <!-- LINER NOTES: from the README's admin benchmark. Meter width = (speedup − 1) ÷ 1.24. -->
   <section class="notes on-deep" id="notes" aria-labelledby="notes-title">
     <div class="wrap">
       <div class="notes-copy">
         <h2 class="display" id="notes-title">Liner<br>notes</h2>
         <p>Eight Django admin pages, requested as a logged-in superuser. Each mode in its own process, three interleaved trials, best mean kept.</p>
         <p>Before anything is timed, every page is checked against stock Django, and the HTML has to match exactly.</p>
-        <p class="mono rig">Django 6.1.4 · Python 3.14 · in-memory SQLite<br>Apple M1 Pro · measured 2026-12-18</p>
+        <p class="mono rig">Django 6.1.4 · Python 3.14 · in-memory SQLite<br>Apple M1 Pro · measured 2026-12-28</p>
         <p class="mono rig">One exception: <code>filter().delete()</code> is about 10 µs slower per call.</p>
       </div>
       <div class="tracks">
         <div class="mono tracks-head" aria-hidden="true"><span>Track · admin page</span><span>stock → dj-bebop</span></div>
         <ol>
-          <li><span class="mono track">01</span><div><div class="page">index <span class="mono stock">1.68 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:30%"></span></div></div><span class="x">1.35×</span></li>
-          <li><span class="mono track">02</span><div><div class="page">book changelist · 100 rows <span class="mono stock">53.08 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:74%"></span></div></div><span class="x">1.86×</span></li>
-          <li><span class="mono track">03</span><div><div class="page">changelist, filtered + search <span class="mono stock">13.02 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:37%"></span></div></div><span class="x">1.43×</span></li>
-          <li><span class="mono track">04</span><div><div class="page">book change form · 10 inlines <span class="mono stock">23.49 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:100%"></span></div></div><span class="x">2.16×</span></li>
-          <li><span class="mono track">05</span><div><div class="page">book add form <span class="mono stock">13.37 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:84%"></span></div></div><span class="x">1.97×</span></li>
-          <li><span class="mono track">06</span><div><div class="page">author changelist <span class="mono stock">14.10 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:67%"></span></div></div><span class="x">1.78×</span></li>
-          <li><span class="mono track">07</span><div><div class="page">user changelist <span class="mono stock">10.00 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:48%"></span></div></div><span class="x">1.56×</span></li>
-          <li><span class="mono track">08</span><div><div class="page">user change form <span class="mono stock">7.86 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:48%"></span></div></div><span class="x">1.56×</span></li>
+          <li><span class="mono track">01</span><div><div class="page">index <span class="mono stock">1.70 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:36%"></span></div></div><span class="x">1.45×</span></li>
+          <li><span class="mono track">02</span><div><div class="page">book changelist · 100 rows <span class="mono stock">52.57 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:89%"></span></div></div><span class="x">2.10×</span></li>
+          <li><span class="mono track">03</span><div><div class="page">changelist, filtered + search <span class="mono stock">12.77 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:46%"></span></div></div><span class="x">1.57×</span></li>
+          <li><span class="mono track">04</span><div><div class="page">book change form · 10 inlines <span class="mono stock">19.90 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:77%"></span></div></div><span class="x">1.96×</span></li>
+          <li><span class="mono track">05</span><div><div class="page">book add form <span class="mono stock">11.97 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:67%"></span></div></div><span class="x">1.83×</span></li>
+          <li><span class="mono track">06</span><div><div class="page">author changelist <span class="mono stock">13.96 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:100%"></span></div></div><span class="x">2.24×</span></li>
+          <li><span class="mono track">07</span><div><div class="page">user changelist <span class="mono stock">9.54 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:65%"></span></div></div><span class="x">1.81×</span></li>
+          <li><span class="mono track">08</span><div><div class="page">user change form <span class="mono stock">7.66 ms</span></div><div class="meter" aria-hidden="true"><span style="--w:48%"></span></div></div><span class="x">1.59×</span></li>
         </ol>
       </div>
     </div>
@@ -341,6 +366,7 @@ $ uv run manage.py dev</code></pre>
   <nav aria-label="Footer">
     <a href="https://github.com/adamghill/dj-mint">dj-mint</a>
     <a href="https://github.com/adamghill/dj-fresco">dj-fresco</a>
+    <a href="https://github.com/adamghill/dj-encore">dj-encore</a>
     <a href="https://github.com/adamghill/dj-spry">dj-spry</a>
     <a class="github" href="https://github.com/adamghill/dj-bebop" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></a>
     <a href="https://adamghill.com">adamghill.com</a>

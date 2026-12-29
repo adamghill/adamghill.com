@@ -1,13 +1,13 @@
 # dj-bebop
 
-> Faster Django in one line. dj-bebop is a Python package that installs dj-mint (faster ORM reads) and dj-fresco (faster form widgets, date and number formatting). Output is meant to be identical to stock Django, and application code doesn't change. Status: alpha.
+> Faster Django in one line. dj-bebop is a Python package that installs dj-mint (faster ORM reads), dj-fresco (faster form widgets, date and number formatting) and dj-encore (faster JSON encoding). Output is meant to be identical to stock Django, and application code doesn't change. Status: alpha.
 
 Requires Python 3.11 to 3.15 and Django 5.2, 6.0 or 6.1. Django 6.0 and 6.1 need Python 3.12 or later, and Python 3.15 needs Django 6.1.
 
 ## Install
 
 1. `uv add dj-bebop`
-2. Add `"dj_bebop"` to `INSTALLED_APPS`. That is the only required change. Don't list `dj_mint` or `dj_fresco` separately: `dj_bebop` sets them up.
+2. Add `"dj_bebop"` to `INSTALLED_APPS`. That is the only required change. Don't list `dj_mint`, `dj_fresco` or `dj_encore` separately: `dj_bebop` sets them up.
 
 ## Faster development server (optional)
 
@@ -22,13 +22,15 @@ dj-bebop has no settings of its own. If something looks wrong, switch off one li
 
 - `DJ_MINT = {"ENABLED": False}`
 - `DJ_FRESCO = {"ENABLED": False}`
+- `DJ_ENCORE = {"ENABLED": False}`
 
-Removing `"dj_bebop"` from `INSTALLED_APPS` turns off both.
+Removing `"dj_bebop"` from `INSTALLED_APPS` turns off all three.
 
 ## Docs
 
 - [dj-bebop](https://github.com/adamghill/dj-bebop): README, settings and benchmarks
 - [dj-mint](https://github.com/adamghill/dj-mint): what is sped up in the ORM, and limitations
 - [dj-fresco](https://github.com/adamghill/dj-fresco): what is sped up in rendering, and all settings
+- [dj-encore](https://github.com/adamghill/dj-encore): what is sped up in JSON encoding, and all settings
 - [dj-spry](https://github.com/adamghill/dj-spry): the development server
 - [Issues](https://github.com/adamghill/dj-bebop/issues): report output that differs from stock Django

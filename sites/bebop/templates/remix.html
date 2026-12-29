@@ -332,28 +332,76 @@ document.addEventListener("submit", async (event) =&gt; {
     <article class="take" id="tasks">
       <header class="take-head">
         <h2>Tasks</h2>
-        <p><a href="https://github.com/adamghill/dj-raincheck">dj-raincheck</a> Runs a function in a thread after the response has gone out, so visitors stop waiting on external services. There is no worker or broker to run. Django has its own <a href="https://docs.djangoproject.com/en/stable/topics/tasks/">Tasks framework</a>, but its built-in backends don’t run work in the background. dj-raincheck includes one that does, if you’d rather write Django tasks.</p>
+        <p><a href="https://github.com/adamghill/dj-raincheck">dj-raincheck</a> Runs a function in a thread after the response has gone out, so visitors stop waiting on external services. There is no worker or broker to run. Use it with a plain function or with Django’s own tasks.</p>
       </header>
+      <div data-tabs aria-label="Task examples">
+        <section class="tab" id="functions">
+          <h3>Functions</h3>
+          <p class="tab-note">Add the decorator, then call <code>.schedule()</code> instead of the function.</p>
       <div class="pair">
         <figure>
           <figcaption class="mono">Stock <span>emails.py, views.py</span></figcaption>
-<pre class="mono" tabindex="0"><code>def send_review_email(title, name):
+<pre class="mono" tabindex="0"><code># emails.py
+def send_review_email(title, name):
     send_mail(…)
 
-
-# in the view: the visitor waits for this
+# views.py: the visitor waits for this
 send_review_email(record.title, review.name)</code></pre>
         </figure>
         <figure class="is-remix">
           <figcaption class="mono">Remix <span>emails.py, views.py</span></figcaption>
-<pre class="mono" tabindex="0"><code><mark>@raincheck</mark>
+<pre class="mono" tabindex="0"><code># emails.py
+<mark>@raincheck</mark>
 def send_review_email(title, name):
     send_mail(…)
 
-
-# in the view: sent after the response
+# views.py: sent after the response
 send_review_email<mark>.schedule</mark>(record.title, review.name)</code></pre>
         </figure>
+      </div>
+        </section>
+
+        <!-- Not in record-shop, which uses @raincheck. Only the TASKS setting differs. -->
+        <section class="tab" id="django-tasks">
+          <h3>Django Tasks</h3>
+          <p class="tab-note">Django 6.0 added a <a href="https://docs.djangoproject.com/en/stable/topics/tasks/">Tasks framework</a>, but there is no built-in way to run work in the background. dj-raincheck adds one, and only the backend setting changes. (The example app uses the decorator.)</p>
+          <div class="pair">
+            <figure>
+              <figcaption class="mono">Stock <span>tasks.py, views.py, settings.py</span></figcaption>
+<pre class="mono" tabindex="0"><code># tasks.py: the same in both
+from django.tasks import task
+
+@task
+def send_review_email(title, name):
+    send_mail(…)
+
+# views.py: the same in both
+send_review_email.enqueue(record.title, review.name)
+
+# settings.py: Django’s default, the visitor waits
+TASKS = {"default": {
+    "BACKEND": "django.tasks.backends.immediate.ImmediateBackend"
+}}</code></pre>
+            </figure>
+            <figure class="is-remix">
+              <figcaption class="mono">Remix <span>tasks.py, views.py, settings.py</span></figcaption>
+<pre class="mono" tabindex="0"><code># tasks.py: the same in both
+from django.tasks import task
+
+@task
+def send_review_email(title, name):
+    send_mail(…)
+
+# views.py: the same in both
+send_review_email.enqueue(record.title, review.name)
+
+# settings.py: runs after the response
+TASKS = {"default": {
+    "BACKEND": <mark>"dj_raincheck.backends.RaincheckBackend"</mark>
+}}</code></pre>
+            </figure>
+          </div>
+        </section>
       </div>
       <p class="caveat"><b>When not to use it:</b> the work isn’t stored anywhere, so an email is lost if the process stops first. Use a task queue for anything you can’t afford to lose.</p>
     </article>

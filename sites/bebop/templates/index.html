@@ -25,6 +25,9 @@
 <script>document.documentElement.classList.add("js")</script>
 <script src="{% site_static 'tabs.js' %}" defer></script>
 <script src="{% site_static 'nav.js' %}" defer></script>
+{% if not debug %}
+<script defer data-domain="bebop.adamghill.com" src="https://plausible.io/js/script.js"></script>
+{% endif %}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
